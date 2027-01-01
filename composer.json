@@ -2,7 +2,7 @@
 	"name": "shipwatch/usermanager",
 	"type": "phpbb-extension",
 	"description": "Administrator-only member dashboard for searching, filtering and reviewing forum accounts.",
-	"version": "1.0.1-RC1",
+	"version": "1.0.1-RC2",
 	"license": "GPL-2.0-only",
 	"authors": [
 		{

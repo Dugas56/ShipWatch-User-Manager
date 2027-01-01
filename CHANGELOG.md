@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.1-RC2
+
+- Official EPV packaging fixes: license.txt, explicit integer cast in group filter.
+- Clean phpBB 3.3.20 Docker installation, administrator/access-control HTTP tests and disable/purge verified. See TESTING.md.
+
 ## 1.0.1-RC1
 
 - Prepared standalone release candidate derived from the deployed ShipWatch forum extension.

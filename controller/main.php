@@ -45,7 +45,7 @@ class main
 		if ($status === 'active') { $where[] = 'u.user_type IN (' . USER_NORMAL . ', ' . USER_FOUNDER . ')'; }
 		if ($status === 'inactive' || $status === 'pending') { $where[] = 'u.user_type = ' . USER_INACTIVE; }
 		if ($status === 'pending') { $where[] = 'u.user_inactive_reason = ' . INACTIVE_REGISTER; }
-		if ($group) { $where[] = 'EXISTS (SELECT 1 FROM ' . USER_GROUP_TABLE . ' ug WHERE ug.user_id = u.user_id AND ug.group_id = ' . $group . ' AND ug.user_pending = 0)'; }
+		if ($group) { $where[] = 'EXISTS (SELECT 1 FROM ' . USER_GROUP_TABLE . ' ug WHERE ug.user_id = u.user_id AND ug.group_id = ' . (int) $group . ' AND ug.user_pending = 0)'; }
 		if ($selected) { $where[] = $this->db->sql_in_set('u.user_id', $selected); }
 		$whereSql = implode(' AND ', $where);
 		$res = $this->db->sql_query('SELECT COUNT(*) AS total FROM ' . USERS_TABLE . ' u WHERE ' . $whereSql);

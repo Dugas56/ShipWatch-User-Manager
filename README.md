@@ -4,7 +4,7 @@
 
 A searchable, administrator-only user directory for phpBB 3.3, presented in the board's own theme. It is designed to make everyday user administration easier without replacing phpBB's own account-changing tools.
 
-**Release status:** 1.0.1-RC1 — candidate for independent testing; not yet an approved phpBB extension.
+**Release status:** 1.0.1-RC2 — candidate for independent testing; not yet an approved phpBB extension.
 
 ## Features
 
@@ -23,7 +23,7 @@ A searchable, administrator-only user directory for phpBB 3.3, presented in the 
 4. Sign in with the administrator user-management permission (`a_user`). Use **Manage Users** in the board navigation.
 5. If the link does not appear on a custom theme, confirm permissions and try prosilver.
 
-**Intended compatibility:** phpBB 3.3.x and the PHP versions supported by the installed phpBB version. A full compatibility and runtime test matrix is pending. Use a currently supported, security-patched PHP/phpBB combination.
+**Intended compatibility:** phpBB 3.3.x and the PHP versions supported by the installed phpBB version. A clean phpBB 3.3.20 / PHP 8.2.37 / SQLite3 integration smoke test and EPV passed; broader compatibility testing is pending. Use a currently supported, security-patched PHP/phpBB combination.
 
 ## Security and privacy
 
@@ -35,4 +35,4 @@ Disable the extension in ACP → Customise → Manage extensions. Use Delete dat
 
 ## License and support
 
-GNU General Public License version 2 only. See LICENSE. Developed with AI assistance and intended for human review and maintenance. For release questions, visit the ShipWatch website. This candidate is not affiliated with or endorsed by phpBB Limited.
+GNU General Public License version 2 only. See license.txt. Developed with AI assistance and intended for human review and maintenance. For release questions, visit the ShipWatch website. This candidate is not affiliated with or endorsed by phpBB Limited.

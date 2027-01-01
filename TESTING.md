@@ -2,25 +2,20 @@
 
 Date: 2027-01-01
 
-## Verified
+## Verified — 1.0.1-RC2
 
-- Live 1.0.0 source identified and copied read-only from the existing forum extension directory.
-- The live installation is in use; its administrator-facing user listing was observed.
-- Candidate PHP controller, listener and language file passed PHP 8.2.12 syntax checks.
-- Mock controller smoke test passed 12 checks: denial before DB access, unregistered-account denial, search escaping delegated to DB layer, pending/group filters, selection filtering, sort fallback, pagination, filter state and privacy headers.
-- Composer JSON parsed; all referenced extension-language keys exist; no known live-host identifiers, member email domains or forum session IDs in the candidate package.
+- Official phpBB 3.3.20 Git tag: c4e9e9810451caa6e1b876d8bd6cb044e065e8cd.
+- Disposable Docker environment: PHP 8.2.37, SQLite3, loopback-only HTTP, one CPU / 768 MB limit, synthetic accounts, email disabled.
+- Installation, extension enable, disable and purge succeeded.
+- Real HTTP tests: anonymous and ordinary registered-user requests returned HTTP 403; founder login and dashboard succeeded; branding and synthetic member details rendered; no-store and no-referrer headers present; empty results, username/sort, pending filter and registered-group filter worked; SQL-like search did not return members; script-like input did not render as executable markup.
+- Official EPV commit 8ecb57b61a23a7925b0adbf7b53016e4efee4a24: zero fatal, errors, warnings and notices on packaged RC2 directory.
+- RC1 PHP syntax and mock controller smoke checks passed (12 mock assertions). RC2 controller also passed syntax checks.
+- No changes were made to the production forum. No real member data is included.
 
-## Still required before public stable release
+## Still required for official validation / stable release
 
-Use a fresh non-production phpBB 3.3 installation with synthetic member data.
+- Confirm actual mobile and custom-theme rendering, URL rewriting, native ACP action links and founder safeguards; test moderators and administrators lacking a_user separately.
+- Exercise pending/inactive test fixtures, non-ASCII usernames, selections and pagination above 50 members on a larger synthetic dataset; test other supported PHP versions and database backends.
+- Independently audit privacy/security and submit the exact archive to phpBB's Customisation Database for team validation.
 
-- Enable/disable/uninstall; clear cache and verify no core edits.
-- Test prosilver on desktop and mobile, with URL rewriting enabled and disabled.
-- Verify direct access is denied for logged-out users, normal users, and moderators/admins lacking a_user.
-- Verify the listing, special characters and UTF-8, malicious input and output escaping, account types, group memberships, pagination above 50 members, selected-only behavior, and empty results.
-- Verify native ACP links and founder protections; ensure no account-changing operation is performed by the extension.
-- Verify no member data is transmitted externally and the attribution sends no Referer.
-- Test supported PHP versions for the target phpBB release; inspect real SQL execution and query performance with representative data.
-- Run the official Extension Pre Validator (EPV). Address warnings/errors and submit the exact reviewed archive for phpBB validation.
-
-The mock tests are not a substitute for phpBB integration/security tests. This candidate is not approved for public stable distribution yet.
+This is a release candidate, not an officially validated or stable extension.\n
