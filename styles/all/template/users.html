@@ -1,0 +1,68 @@
+<!-- INCLUDE overall_header.html -->
+<h2>{{ lang('SWUM_TITLE') }}</h2>
+<div class="panel">
+	<div class="inner">
+		<form action="{{ U_LIST }}" method="get">
+			<fieldset>
+				<label for="sw-search">{{ lang('SWUM_USERNAME') }}</label>
+				<input class="inputbox" style="width:16em;max-width:100%" type="search" id="sw-search" name="q" value="{{ SEARCH|e }}" placeholder="{{ lang('SWUM_SEARCH_PLACEHOLDER') }}">
+				<label for="sw-status">{{ lang('SWUM_STATUS') }}</label>
+				<select id="sw-status" name="status">
+					<option value="all"{% if STATUS_FILTER == 'all' %} selected{% endif %}>{{ lang('SWUM_ALL') }}</option>
+					<option value="active"{% if STATUS_FILTER == 'active' %} selected{% endif %}>{{ lang('SWUM_ACTIVE') }}</option>
+					<option value="inactive"{% if STATUS_FILTER == 'inactive' %} selected{% endif %}>{{ lang('SWUM_INACTIVE') }}</option>
+					<option value="pending"{% if STATUS_FILTER == 'pending' %} selected{% endif %}>{{ lang('SWUM_PENDING') }}</option>
+				</select>
+				<label for="sw-group">{{ lang('SWUM_GROUP') }}</label>
+				<select id="sw-group" name="group"><option value="0">{{ lang('SWUM_ALL_GROUPS') }}</option>
+				{% for item in group_option %}<option value="{{ item.ID }}"{% if item.SELECTED %} selected{% endif %}>{{ item.NAME|e }}</option>{% endfor %}</select>
+				<label for="sw-sort">{{ lang('SWUM_SORT') }}</label>
+				<select id="sw-sort" name="sort">
+					<option value="new"{% if SORT_FILTER == 'new' %} selected{% endif %}>{{ lang('SWUM_NEWEST') }}</option>
+					<option value="name"{% if SORT_FILTER == 'name' %} selected{% endif %}>{{ lang('SWUM_NAME_SORT') }}</option>
+					<option value="visit"{% if SORT_FILTER == 'visit' %} selected{% endif %}>{{ lang('SWUM_LAST_VISIT') }}</option>
+				</select>
+				<button class="button1" type="submit">{{ lang('SWUM_SEARCH') }}</button>
+				<a class="button2" href="{{ U_LIST }}">{{ lang('SWUM_RESET') }}</a>
+			</fieldset>
+		</form>
+		<p style="margin:12px 0 0"><strong>{{ TOTAL }} {{ lang('SWUM_MATCHING') }}</strong> · {{ lang('SWUM_SHOWING') }} {{ FIRST }}–{{ LAST }}{% if IS_SELECTED %} · {{ lang('SWUM_SELECTED_ONLY') }}{% endif %}</p>
+	</div>
+</div>
+<div class="forumbg">
+	<div class="inner" style="overflow-x:auto">
+		<form method="get" action="{{ U_LIST }}">
+			<input type="hidden" name="q" value="{{ SEARCH|e }}">
+			<input type="hidden" name="status" value="{{ STATUS_FILTER|e }}">
+			<input type="hidden" name="group" value="{{ GROUP_FILTER }}">
+			<input type="hidden" name="sort" value="{{ SORT_FILTER|e }}">
+			<table class="table1" style="min-width:850px">
+				<thead><tr><th scope="col">{{ lang('SWUM_SELECT') }}</th><th scope="col">{{ lang('SWUM_USERNAME') }}</th><th scope="col">{{ lang('SWUM_EMAIL') }}</th><th scope="col">{{ lang('SWUM_STATUS') }}</th><th scope="col">{{ lang('SWUM_DEFAULT_GROUP') }}</th><th scope="col">{{ lang('SWUM_REGISTERED') }}</th><th scope="col">{{ lang('SWUM_LAST_VISIT') }}</th><th scope="col">{{ lang('SWUM_POSTS') }}</th><th scope="col">{{ lang('SWUM_ACCOUNT') }}</th></tr></thead>
+				<tbody>
+					{% for item in member %}
+					<tr class="{% if loop.index is odd %}bg1{% else %}bg2{% endif %}">
+						<td><input type="checkbox" name="selected[]" value="{{ item.ID }}" aria-label="{{ lang('SWUM_SELECT') }} {{ item.NAME|e }}"></td>
+						<td><strong>{{ item.NAME|e }}</strong></td>
+						<td>{{ item.EMAIL|e }}</td>
+						<td><span style="font-weight:bold;color:{% if item.IS_INACTIVE %}#b42318{% else %}#167344{% endif %}">{{ item.STATUS }}</span></td>
+						<td>{{ item.GROUP|e }}</td>
+						<td>{{ item.JOINED|e }}</td>
+						<td>{{ item.LAST_VISIT|e }}</td>
+						<td>{{ item.POSTS }}</td>
+						<td><a class="button2" href="{{ item.U_MANAGE }}">{{ lang('SWUM_MANAGE') }}</a></td>
+					</tr>
+					{% else %}<tr class="bg1"><td colspan="9">{{ lang('SWUM_NO_MATCHES') }}</td></tr>{% endfor %}
+				</tbody>
+			</table>
+			{% if TOTAL %}<div style="padding:8px 0"><button type="submit" class="button2">{{ lang('SWUM_SHOW_SELECTED') }}</button></div>{% endif %}
+		</form>
+	</div>
+</div>
+<div class="panel"><div class="inner">
+	{% if U_PREV %}<a class="button2" href="{{ U_PREV }}">{{ lang('SWUM_PREV') }}</a>{% endif %}
+	{% if U_NEXT %}<a class="button2" href="{{ U_NEXT }}">{{ lang('SWUM_NEXT') }}</a>{% endif %}
+	<a class="button1" href="{{ U_INACTIVE }}">{{ lang('SWUM_BULK_INACTIVE') }}</a>
+	<p style="margin:10px 0 0">{{ lang('SWUM_HELP') }}</p>
+</div></div>
+<p style="text-align:center;margin:1em 0"><a href="https://shipwatch.atlanticlink.ca/" rel="noopener noreferrer" referrerpolicy="no-referrer">{{ lang('SWUM_CREDIT') }}</a></p>
+<!-- INCLUDE overall_footer.html -->

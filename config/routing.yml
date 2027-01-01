@@ -1,0 +1,4 @@
+shipwatch_usermanager_list:
+    path: /user-manager
+    defaults: { _controller: shipwatch.usermanager.controller:display }
+    methods: [GET]

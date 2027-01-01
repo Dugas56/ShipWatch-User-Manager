@@ -1,0 +1,23 @@
+services:
+    shipwatch.usermanager.controller:
+        class: shipwatch\usermanager\controller\main
+        arguments:
+            - '@auth'
+            - '@user'
+            - '@language'
+            - '@request'
+            - '@dbal.conn'
+            - '@template'
+            - '@controller.helper'
+            - '%core.root_path%'
+            - '%core.php_ext%'
+    shipwatch.usermanager.listener:
+        class: shipwatch\usermanager\event\listener
+        arguments:
+            - '@auth'
+            - '@user'
+            - '@language'
+            - '@template'
+            - '@controller.helper'
+        tags:
+            - { name: event.listener }
